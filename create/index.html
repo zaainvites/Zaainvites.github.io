@@ -537,9 +537,9 @@ function inviteHTML(t,data,mode){
  +'<span class="script" style="font-size:2.4rem">'+(nikah?"Jazakumullah Khairan":"Dhanyavaad")+'</span>'
  +'<h2>'+esc(tc(first(co[0])))+' &amp; '+esc(tc(first(co[1])))+'</h2><p>'+esc(tc(data.closing))+'</p>'
  +'<p style="opacity:.85">'+(nikah?"May Allah bless this union with love, mercy and barakah.":"We cannot wait to celebrate with you.")+'</p>'+rsvpLine+'</section>'
- +'<section style="padding:28px 30px 116px"><img src="'+LOGO+'" alt="ZAA Invites" style="width:52px;height:52px;object-fit:contain;margin:0 auto;border-radius:50%;background:#fff" onerror="this.style.display=\'none\'">'
+ +'<section style="padding:28px 30px '+(mode==="live"?"48px":"116px")+'"><img src="'+LOGO+'" alt="ZAA Invites" style="width:52px;height:52px;object-fit:contain;margin:0 auto;border-radius:50%;background:#fff" onerror="this.style.display=\'none\'">'
  +'<p class="label" style="margin-top:10px">Invitations By ZAA Invites</p>'
- +(mode!=="preview"?'<p style="margin-top:16px"><a class="btn" href="#/customise/'+t.id+'">Customise This For You · ₹800</a></p>':"")
+ +(mode==="demo"?'<p style="margin-top:16px"><a class="btn" href="#/customise/'+t.id+'">Customise This For You · ₹800</a></p>':"")
  +'</section></div>';
 }
 var slideIdx=0,slideType="hindu";
