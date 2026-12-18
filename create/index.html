@@ -124,8 +124,13 @@ footer.site a{padding:10px 4px}footer.site a:hover{color:var(--gold2)}
 .inv .names .amp{font-family:"Great Vibes",cursive;text-transform:none;letter-spacing:0;color:var(--acc);font-size:clamp(2rem,8vw,2.6rem);display:block;margin:0;line-height:1.15}
 .closing h2{font-family:"Allura","Great Vibes",cursive;font-weight:400;letter-spacing:0;font-size:clamp(3rem,12vw,4rem);line-height:1.15;margin:10px 0}
 .inv .parents{opacity:.9;font-size:1rem;line-height:1.55;margin:6px 0 2px;text-align:center}
-.inv .parents span,.door-center .door-parents span{display:block;overflow-wrap:break-word}
-.inv .parents span:first-child{letter-spacing:.05em}
+/* Parents ALWAYS stack on three centred lines, in every template & view
+   (door cover, hero, customise/watermarked preview, live invite):
+   Son Of / Mr. Firstname Lastname / & Mrs. Firstname Lastname.
+   Unscoped + !important so no cover/preview style can flatten it to one line. */
+.parents,.door-parents{text-align:center!important}
+.parents .pline,.door-parents .pline{display:block!important;width:100%;text-align:center!important;white-space:normal;overflow-wrap:break-word}
+.inv .parents .pline:first-child{letter-spacing:.05em}
 .heart-with{position:relative;width:96px;height:88px;margin:14px auto 4px}
 .heart-with svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 16px rgba(0,0,0,.22))}
 .heart-with svg path{fill:var(--acc,#b8339c)}
@@ -133,8 +138,8 @@ footer.site a{padding:10px 4px}footer.site a:hover{color:var(--gold2)}
 .door-center .heart-with{width:72px;height:66px;margin:8px auto 2px}
 .door-center .heart-with svg path{fill:#b8339c;stroke:#f3c6e8;stroke-width:2}
 .door-center .heart-with span{font-size:1.35rem;padding-bottom:12px}
-.door-center .door-parents{font-size:.9rem;line-height:1.5;opacity:.97;margin:5px 0 0;text-shadow:0 2px 12px rgba(0,0,0,.75);max-width:22rem;text-align:center}
-.door-center .door-parents span:first-child{letter-spacing:.05em}
+.door-center .door-parents{font-size:.9rem;line-height:1.5;opacity:.97;margin:5px 0 0;text-shadow:0 2px 12px rgba(0,0,0,.75);max-width:22rem;width:100%;text-align:center}
+.door-center .door-parents .pline:first-child{letter-spacing:.05em}
 .door-center .mono{width:76px;height:76px;font-size:1.45rem;margin-bottom:12px}
 .door-center .cover-names{font-size:clamp(3.2rem,14vw,4.4rem)}
 .tapbtn{margin-top:20px}
@@ -486,7 +491,9 @@ function parentsHTML(label,raw,cls){
   p=tc(p.trim().replace(/^and\s+/i,"").replace(/[,\s]+$/,""));
   if(p)lines.push((i>0?"&amp; ":"")+esc(p));
  });
- return '<p class="'+cls+'">'+lines.map(function(l){return "<span>"+l+"</span>"}).join("")+"</p>";
+ /* One block-level .pline per row = a hard line break after "Son Of" /
+    "Daughter Of" and again before "& Mrs. …", in all 10 samples. */
+ return '<p class="'+cls+'">'+lines.map(function(l){return '<span class="pline">'+l+"</span>"}).join("")+"</p>";
 }
 function inviteHTML(t,data,mode){
  var nikah=t.type==="nikah",me0=mainEvent(data,t),me={n:me0.n,d:safeDate(me0.d,"2027-02-11"),t:safeTime(me0.t,"19:00"),v:me0.v},co=coupleOrder(data,t);
