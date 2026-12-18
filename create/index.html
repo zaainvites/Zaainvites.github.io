@@ -123,7 +123,18 @@ footer.site a{padding:10px 4px}footer.site a:hover{color:var(--gold2)}
 .inv .names{font-family:Marcellus,"Cormorant Garamond",serif;font-size:clamp(2.55rem,11vw,3.55rem);line-height:1.12;letter-spacing:.045em;text-transform:uppercase;color:var(--deep);margin:14px 0 6px;overflow-wrap:break-word}
 .inv .names .amp{font-family:"Great Vibes",cursive;text-transform:none;letter-spacing:0;color:var(--acc);font-size:clamp(2rem,8vw,2.6rem);display:block;margin:0;line-height:1.15}
 .closing h2{font-family:Marcellus,"Cormorant Garamond",serif;text-transform:uppercase;letter-spacing:.045em;font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.2;margin:10px 0}
-.inv .parents{opacity:.85;font-size:.98rem}
+.inv .parents{opacity:.88;font-size:.98rem;margin:2px 0 0}
+.heart-with{position:relative;width:96px;height:88px;margin:14px auto 4px}
+.heart-with svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 16px rgba(0,0,0,.22))}
+.heart-with svg path{fill:var(--acc,#b8339c)}
+.heart-with span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:16px;color:#fff;font-family:"Great Vibes",cursive;font-size:1.65rem;line-height:1;text-shadow:0 1px 6px rgba(0,0,0,.25)}
+.door-center .heart-with{width:72px;height:66px;margin:8px auto 2px}
+.door-center .heart-with svg path{fill:#b8339c;stroke:#f3c6e8;stroke-width:2}
+.door-center .heart-with span{font-size:1.35rem;padding-bottom:12px}
+.door-center .door-parents{font-size:.86rem;line-height:1.45;opacity:.95;margin:3px 0 0;text-shadow:0 2px 12px rgba(0,0,0,.7);max-width:22rem}
+.door-center .mono{width:76px;height:76px;font-size:1.45rem;margin-bottom:12px}
+.door-center .cover-names{font-size:clamp(2.15rem,9.5vw,3.1rem)}
+.tapbtn{margin-top:20px}
 .scrollcue{animation:bob 2s infinite;color:var(--acc);font-size:1.3rem}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s}
@@ -153,9 +164,6 @@ footer.site a{padding:10px 4px}footer.site a:hover{color:var(--gold2)}
 .mapbtn:hover{background:var(--acc);color:#fff}
 .rsvp-line{margin-top:22px;font-size:.98rem}
 .rsvp-line a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
-.cols div{background:var(--panel);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:16px;padding:22px 14px}
-.cols h3{color:var(--deep);font-size:1.3rem}
 .inv input,.inv select,.inv textarea{width:100%;min-height:50px;border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);border-radius:12px;padding:12px 14px;font-family:inherit;font-size:1rem;background:#fff;color:#333;margin-top:6px}
 .inv label{text-align:left;display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-top:16px}
 .closing{color:#fff!important;padding:90px 30px!important;background-size:cover;background-position:center top}
@@ -189,6 +197,7 @@ footer.site a{padding:10px 4px}footer.site a:hover{color:var(--gold2)}
 .inv.opened .hero-txt>*:nth-child(2){animation-delay:.3s}.inv.opened .hero-txt>*:nth-child(3){animation-delay:.6s}
 .inv.opened .hero-txt>*:nth-child(4){animation-delay:.9s}.inv.opened .hero-txt>*:nth-child(5){animation-delay:1.2s}
 .inv.opened .hero-txt>*:nth-child(6){animation-delay:1.45s}
+.inv.opened .hero-txt>*:nth-child(7){animation-delay:1.65s}.inv.opened .hero-txt>*:nth-child(8){animation-delay:1.85s}.inv.opened .hero-txt>*:nth-child(9){animation-delay:2.05s}.inv.opened .hero-txt>*:nth-child(10){animation-delay:2.25s}
 .door.l{left:0;transform-origin:left center}
 .door.r{right:0;transform-origin:right center}
 .door img{position:absolute;top:0;height:100%;width:200%;max-width:none;object-fit:cover;object-position:top;opacity:.16}
@@ -199,7 +208,7 @@ footer.site a{padding:10px 4px}footer.site a:hover{color:var(--gold2)}
 @keyframes shimmer{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
 .door-center>*{animation:riseIn 1.4s ease both}
 .door-center>*:nth-child(2){animation-delay:.25s}.door-center>*:nth-child(3){animation-delay:.5s}
-.door-center>*:nth-child(4){animation-delay:.75s}.door-center>*:nth-child(5){animation-delay:1s}.door-center>*:nth-child(6){animation-delay:1.2s}
+.door-center>*:nth-child(4){animation-delay:.75s}.door-center>*:nth-child(5){animation-delay:1s}.door-center>*:nth-child(6){animation-delay:1.2s}.door-center>*:nth-child(7){animation-delay:1.4s}.door-center>*:nth-child(8){animation-delay:1.6s}.door-center>*:nth-child(9){animation-delay:1.8s}.door-center>*:nth-child(10){animation-delay:2s}
 @keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.door img,.doorwrap .shimmer,.doorwrap .glow{animation:none}.door-center>*{animation:none}}
 .door.l img{left:0}.door.r img{right:0}
@@ -297,7 +306,7 @@ function tpl(id){for(var i=0;i<T.length;i++)if(T[i].id===id)return T[i];return T
 function sample(t){return JSON.parse(JSON.stringify(t.type==="nikah"?NIKAH:HINDU))}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function first(n){return String(n||"").trim().split(/\s+/)[0]||""}
-function coupleOrder(d,t){return t&&t.type==="hindu"?[d.groom,d.bride]:[d.bride,d.groom]}
+function coupleOrder(d,t){return [d.groom,d.bride]}
 function initials(d,t){var o=coupleOrder(d,t);return (first(o[0])[0]||"")+" ♥ "+(first(o[1])[0]||"")}
 function fmtDate(d){if(!d)return"";return new Date(d+"T00:00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
 function safeDate(v,fb){return /^\d{4}-\d{2}-\d{2}$/.test(v||"")?v:(fb||"")}
@@ -428,6 +437,7 @@ function homePage(scrollTarget){
  window.scrollTo(0,0);
  if(scrollTarget)setTimeout(function(){scrollToId(scrollTarget)},80);
 }
+function heartWith(){return '<div class="heart-with" role="img" aria-label="with"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 86 C18 63 5 45 5 27 C5 12 16 3 29 3 C39 3 47 9 50 18 C53 9 61 3 71 3 C84 3 95 12 95 27 C95 45 82 63 50 86Z"/></svg><span>with</span></div>'}
 function inviteHTML(t,data,mode){
  var nikah=t.type==="nikah",me0=mainEvent(data,t),me={n:me0.n,d:safeDate(me0.d,"2027-02-11"),t:safeTime(me0.t,"19:00"),v:me0.v},co=coupleOrder(data,t);
  var prog=data.events.slice().sort(function(a,b){return (safeDate(a.d)+safeTime(a.t))<(safeDate(b.d)+safeTime(b.t))?-1:1}).map(function(e){
@@ -450,9 +460,11 @@ function inviteHTML(t,data,mode){
  +'<div class="hero-txt"><div style="font-size:1.3rem;color:var(--acc)">'+t.motif+'</div>'
  +'<p class="script" style="font-size:1.95rem;margin:8px 0 0">'+(nikah?"Bismillah ir-Rahman ir-Rahim":"॥ श्री गणेशाय नमः ॥")+'</p>'
  +'<p class="label" style="margin-top:16px">'+(nikah?"With the blessings of Allah, we invite you to the Nikah of":"Together with their families, we invite you to the wedding of")+'</p>'
- +'<h2 class="names">'+esc(first(co[0]))+'<span class="amp">&amp;</span>'+esc(first(co[1]))+'</h2>'
- +'<p class="parents"><b>'+esc(data.bride)+'</b><br>daughter of '+esc(data.brideParents)+'</p>'
- +'<p class="parents"><b>'+esc(data.groom)+'</b><br>son of '+esc(data.groomParents)+'</p>'
+ +'<h2 class="names" style="margin-bottom:2px">'+esc(first(data.groom))+'</h2>'
+ +(data.groomParents?'<p class="parents">son of '+esc(data.groomParents)+'</p>':"")
+ +heartWith()
+ +'<h2 class="names" style="margin-top:2px;margin-bottom:2px">'+esc(first(data.bride))+'</h2>'
+ +(data.brideParents?'<p class="parents">daughter of '+esc(data.brideParents)+'</p>':"")
  +(mode==="demo"?'<p class="label" style="margin-top:16px">✦ Sample demo by ZAA Invites ✦</p>':"")
  +'<div class="rule">♥</div><div class="scrollcue">⌄</div></div></section>'
  +'<section class="reveal"><span class="script" style="font-size:2rem">Welcome</span><h2>Dear family &amp; friends</h2>'
@@ -471,10 +483,6 @@ function inviteHTML(t,data,mode){
  +'<div class="count" id="countdown" data-target="'+me.d+'T'+(me.t||"19:00")+':00">'
  +["Days","Hours","Minutes","Seconds"].map(function(u){return '<div><b>–</b><span>'+u+'</span></div>'}).join("")+'</div></section>'
  +'<section class="reveal"><p class="label">Programme</p><h2>'+(nikah?"Nikah celebrations":"Wedding celebrations")+'</h2><div class="prog">'+prog+'</div></section>'
- +'<section class="reveal"><p class="label">Dress code</p><h2>What to wear</h2><div class="cols">'
- +(nikah?'<div><h3>Ladies</h3><p>Elegant modest festive wear in soft pastels &amp; gold</p></div><div><h3>Gentlemen</h3><p>Sherwani, kurta-pyjama or formal suit</p></div>'
- :'<div><h3>Ladies</h3><p>Lehenga, saree or festive ethnic in joyful colours</p></div><div><h3>Gentlemen</h3><p>Sherwani, bandhgala or kurta with jacket</p></div>')
- +'</div><div class="cols"><div><h3>Transport</h3><p>Valet parking &amp; shuttle from the main gate</p></div><div><h3>Stay &amp; gifts</h3><p>Rooms reserved at the venue — your presence is our gift</p></div></div></section>'
  +'<section class="closing reveal" style="background-image:linear-gradient(rgba(24,14,6,.60),rgba(24,14,6,.74)),url('+t.img+')">'
  +'<span class="script" style="font-size:2.4rem">'+(nikah?"Jazakumullah Khairan":"Dhanyavaad")+'</span>'
  +'<h2>'+esc(first(co[0]))+' &amp; '+esc(first(co[1]))+'</h2><p>'+esc(data.closing)+'</p>'
@@ -563,7 +571,11 @@ function demoPage(id,data,mode){
  +'<div class="shimmer"></div>'
  +'<div class="door-center"><div class="mono">'+initials(data,t)+'</div>'
  +'<p class="label" style="color:var(--goldsoft)">'+(t.type==="nikah"?"The Nikah of":"The wedding of")+'</p>'
- +'<div class="cover-names">'+esc(first(coupleOrder(data,t)[0]))+'<span class="amp">&amp;</span>'+esc(first(coupleOrder(data,t)[1]))+'</div>'
+ +'<div class="cover-names">'+esc(first(data.groom))+'</div>'
+ +(data.groomParents?'<p class="door-parents">son of '+esc(data.groomParents)+'</p>':"")
+ +heartWith()
+ +'<div class="cover-names">'+esc(first(data.bride))+'</div>'
+ +(data.brideParents?'<p class="door-parents">daughter of '+esc(data.brideParents)+'</p>':"")
  +'<p style="letter-spacing:.26em;text-transform:uppercase;font-size:.7rem;margin:6px 0 0">'+esc(t.name)+' · by ZAA Invites</p>'
  +'<button class="tapbtn" id="openBtn">Tap to open</button>'
  +'<p style="font-size:.85rem;opacity:.92">Tap anywhere · music will play</p></div>'
