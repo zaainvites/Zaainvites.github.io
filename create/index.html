@@ -123,7 +123,9 @@ footer.site a{padding:10px 4px}footer.site a:hover{color:var(--gold2)}
 .inv .names{font-family:"Allura","Great Vibes",cursive;font-weight:400;font-size:clamp(3.6rem,15.5vw,5rem);line-height:1.12;letter-spacing:0;color:var(--deep);margin:14px 0 6px;overflow-wrap:break-word}
 .inv .names .amp{font-family:"Great Vibes",cursive;text-transform:none;letter-spacing:0;color:var(--acc);font-size:clamp(2rem,8vw,2.6rem);display:block;margin:0;line-height:1.15}
 .closing h2{font-family:"Allura","Great Vibes",cursive;font-weight:400;letter-spacing:0;font-size:clamp(3rem,12vw,4rem);line-height:1.15;margin:10px 0}
-.inv .parents{opacity:.88;font-size:.98rem;margin:2px 0 0}
+.inv .parents{opacity:.9;font-size:1rem;line-height:1.55;margin:6px 0 2px;text-align:center}
+.inv .parents span,.door-center .door-parents span{display:block;overflow-wrap:break-word}
+.inv .parents span:first-child{letter-spacing:.05em}
 .heart-with{position:relative;width:96px;height:88px;margin:14px auto 4px}
 .heart-with svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 16px rgba(0,0,0,.22))}
 .heart-with svg path{fill:var(--acc,#b8339c)}
@@ -131,7 +133,8 @@ footer.site a{padding:10px 4px}footer.site a:hover{color:var(--gold2)}
 .door-center .heart-with{width:72px;height:66px;margin:8px auto 2px}
 .door-center .heart-with svg path{fill:#b8339c;stroke:#f3c6e8;stroke-width:2}
 .door-center .heart-with span{font-size:1.35rem;padding-bottom:12px}
-.door-center .door-parents{font-size:.86rem;line-height:1.45;opacity:.95;margin:3px 0 0;text-shadow:0 2px 12px rgba(0,0,0,.7);max-width:22rem}
+.door-center .door-parents{font-size:.9rem;line-height:1.5;opacity:.97;margin:5px 0 0;text-shadow:0 2px 12px rgba(0,0,0,.75);max-width:22rem;text-align:center}
+.door-center .door-parents span:first-child{letter-spacing:.05em}
 .door-center .mono{width:76px;height:76px;font-size:1.45rem;margin-bottom:12px}
 .door-center .cover-names{font-size:clamp(3.2rem,14vw,4.4rem)}
 .tapbtn{margin-top:20px}
@@ -270,6 +273,16 @@ footer.site a{padding:10px 4px}footer.site a:hover{color:var(--gold2)}
 #qr img,#qr canvas{display:block}
 .toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);background:#24112f;color:#fbeef7;padding:14px 24px;border-radius:999px;z-index:200;opacity:0;pointer-events:none;transition:.3s;font-size:.92rem;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%)}
+/* Short phones: keep the stacked cover (names + 3-line parents + heart) fitting one screen */
+@media(max-height:780px){
+ .door-center{padding:18px 22px}
+ .door-center .mono{width:58px;height:58px;font-size:1.15rem;margin-bottom:8px}
+ .door-center .cover-names{font-size:clamp(2.5rem,12vw,3.4rem)}
+ .door-center .heart-with{width:58px;height:53px;margin:5px auto 1px}
+ .door-center .heart-with span{font-size:1.15rem;padding-bottom:10px}
+ .door-center .door-parents{font-size:.82rem;line-height:1.42;margin-top:3px}
+ .tapbtn{margin-top:14px;min-height:50px;padding:12px 32px}
+}
 </style>
 </head>
 <body>
@@ -458,6 +471,23 @@ function homePage(scrollTarget){
  if(scrollTarget)setTimeout(function(){scrollToId(scrollTarget)},80);
 }
 function heartWith(){return '<div class="heart-with" role="img" aria-label="with"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 86 C18 63 5 45 5 27 C5 12 16 3 29 3 C39 3 47 9 50 18 C53 9 61 3 71 3 C84 3 95 12 95 27 C95 45 82 63 50 86Z"/></svg><span>with</span></div>'}
+/* Parents, stacked for mobile, centred, Title Case:
+   Son Of / Mr. Firstname Lastname / & Mrs. Firstname Lastname (same for Daughter Of).
+   Parses "Mr. X & Mrs. Y" and client-typed variants ("and", commas, new lines,
+   a typed "Son Of" prefix, or a single parent) gracefully. */
+function parentsHTML(label,raw,cls){
+ var s=String(raw||"").trim().replace(/^(son|daughter)\s+of\s*[:\-]?\s*/i,"");
+ if(!s)return "";
+ var parts=s.split(/\s*(?:&|;|\r?\n)\s*/).filter(function(p){return p.trim()});
+ if(parts.length<2)parts=s.split(/\s+(?:and)\s+(?=(?:late\s+)?(?:mrs|mr|ms|miss|dr)\b)/i).filter(function(p){return p.trim()});
+ if(parts.length<2)parts=s.split(/\s*,\s*(?=(?:late\s+)?(?:mrs|mr|ms|miss|dr)\b)/i).filter(function(p){return p.trim()});
+ var lines=[label];
+ parts.forEach(function(p,i){
+  p=tc(p.trim().replace(/^and\s+/i,"").replace(/[,\s]+$/,""));
+  if(p)lines.push((i>0?"&amp; ":"")+esc(p));
+ });
+ return '<p class="'+cls+'">'+lines.map(function(l){return "<span>"+l+"</span>"}).join("")+"</p>";
+}
 function inviteHTML(t,data,mode){
  var nikah=t.type==="nikah",me0=mainEvent(data,t),me={n:me0.n,d:safeDate(me0.d,"2027-02-11"),t:safeTime(me0.t,"19:00"),v:me0.v},co=coupleOrder(data,t);
  var prog=data.events.slice().sort(function(a,b){return (safeDate(a.d)+safeTime(a.t))<(safeDate(b.d)+safeTime(b.t))?-1:1}).map(function(e){
@@ -481,10 +511,10 @@ function inviteHTML(t,data,mode){
  +'<p class="script" style="font-size:1.95rem;margin:8px 0 0">'+(nikah?"Bismillah Ir-Rahman Ir-Rahim":"॥ श्री गणेशाय नमः ॥")+'</p>'
  +'<p class="label" style="margin-top:16px">'+(nikah?"With The Blessings Of Allah, We Invite You To The Nikah Of":"Together With Their Families, We Invite You To The Wedding Of")+'</p>'
  +'<h2 class="names" style="margin-bottom:2px">'+esc(tc(first(data.groom)))+'</h2>'
- +(data.groomParents?'<p class="parents">Son Of '+esc(tc(data.groomParents))+'</p>':"")
+ +parentsHTML("Son Of",data.groomParents,"parents")
  +heartWith()
  +'<h2 class="names" style="margin-top:2px;margin-bottom:2px">'+esc(tc(first(data.bride)))+'</h2>'
- +(data.brideParents?'<p class="parents">Daughter Of '+esc(tc(data.brideParents))+'</p>':"")
+ +parentsHTML("Daughter Of",data.brideParents,"parents")
  +(mode==="demo"?'<p class="label" style="margin-top:16px">✦ Sample Demo By ZAA Invites ✦</p>':"")
  +'<div class="rule">♥</div><div class="scrollcue">⌄</div></div></section>'
  +'<section class="reveal"><span class="script" style="font-size:2rem">Welcome</span><h2>Dear Family &amp; Friends</h2>'
@@ -592,10 +622,10 @@ function demoPage(id,data,mode){
  +'<div class="door-center"><div class="mono">'+initials(data,t)+'</div>'
  +'<p class="label" style="color:var(--goldsoft)">'+(t.type==="nikah"?"The Nikah Of":"The Wedding Of")+'</p>'
  +'<div class="cover-names">'+esc(tc(first(data.groom)))+'</div>'
- +(data.groomParents?'<p class="door-parents">Son Of '+esc(tc(data.groomParents))+'</p>':"")
+ +parentsHTML("Son Of",data.groomParents,"door-parents")
  +heartWith()
  +'<div class="cover-names">'+esc(tc(first(data.bride)))+'</div>'
- +(data.brideParents?'<p class="door-parents">Daughter Of '+esc(tc(data.brideParents))+'</p>':"")
+ +parentsHTML("Daughter Of",data.brideParents,"door-parents")
  +'<p style="letter-spacing:.12em;font-size:.8rem;margin:6px 0 0">'+esc(t.name)+' · By ZAA Invites</p>'
  +'<button class="tapbtn" id="openBtn">Tap To Open</button>'
  +'<p style="font-size:.85rem;opacity:.92">Tap Anywhere · Music Will Play</p></div>'
